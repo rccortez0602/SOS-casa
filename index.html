@@ -1,74 +1,439 @@
-!<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SOS Casa</title>
+<title>SOS Casa | Tu técnico virtual</title>
+
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background: #eef6ff;
-  text-align: center;
   margin: 0;
-  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #eef5fc;
+  color: #12345a;
 }
-h1 { color: #0755a3; }
-button {
-  background: #ff8500;
+
+header {
+  background: linear-gradient(135deg, #062c60, #0871c5);
   color: white;
-  border: none;
-  border-radius: 12px;
-  padding: 15px;
-  margin: 8px;
-  font-size: 17px;
+  padding: 25px 15px;
+  border-radius: 0 0 28px 28px;
 }
-#respuesta {
+
+.logo {
+  font-size: 30px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.subtitulo {
+  text-align: center;
+  color: #ffcc65;
+  margin-top: 5px;
+}
+
+h2 {
+  margin-top: 25px;
+}
+
+.buscador {
+  background: white;
+  color: #52657a;
+  padding: 18px;
+  border-radius: 30px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.opciones {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.opciones button {
+  flex: 1;
+  background: #d8ebff;
+  color: #123c70;
+  border: none;
+  border-radius: 15px;
+  padding: 15px 5px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+main {
+  padding: 20px 12px 100px;
+}
+
+.categorias {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.categoria {
+  background: white;
+  border: 1px solid #d5e5f5;
+  border-radius: 16px;
+  padding: 15px 4px;
+  min-height: 105px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: #12345a;
+  box-shadow: 0 3px 8px #0001;
+}
+
+.icono {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.sosi {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #cfe6ff;
+  padding: 20px;
+  border-radius: 20px;
+  margin-top: 25px;
+}
+
+.robot {
+  font-size: 55px;
+}
+
+.chat {
+  display: none;
   background: white;
   padding: 20px;
-  border-radius: 15px;
+  border-radius: 20px;
   margin-top: 20px;
+}
+
+textarea {
+  width: 100%;
+  height: 90px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #aac8e8;
+  font-family: Arial;
+  font-size: 16px;
+}
+
+.enviar {
+  background: #0875d1;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  margin-top: 10px;
+  width: 100%;
+  font-size: 16px;
+}
+
+.respuesta {
+  background: #e8f3ff;
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 15px;
+  line-height: 1.5;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0;
+  border-top: 1px solid #ddd;
+}
+
+nav button {
+  border: none;
+  background: white;
+  color: #24517e;
+  font-size: 12px;
+}
+
+.aviso {
+  background: #fff5dc;
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+@media(max-width: 360px) {
+  .categorias {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 </style>
 </head>
+
 <body>
 
-<h1>🏠 SOS Casa</h1>
-<h3>Tu técnico inteligente, las 24 horas</h3>
+<header>
 
-<h2>🤖 ¡Hola! Soy SOSI</h2>
-<p>¿Qué problema tenés en tu casa?</p>
-
-<button onclick="ayuda('agua')">💧 Pérdida de agua</button>
-<button onclick="ayuda('gas')">🔥 Calefactor</button>
-<button onclick="ayuda('internet')">📶 Internet</button>
-<button onclick="ayuda('electricidad')">⚡ Electricidad</button>
-
-<div id="respuesta">
-Elegí un problema para comenzar.
+<div class="logo">🏠🔧 SOS Casa</div>
+<div class="subtitulo">
+Tu técnico virtual en casa
 </div>
 
+<h2>¡Hola!</h2>
+<p>¿Qué problema tenés en casa hoy?</p>
+
+<div class="buscador" onclick="abrirChat()">
+✨ Contale a SOSI qué está pasando... 🎙️
+</div>
+
+<div class="opciones">
+
+<button onclick="seleccionarFoto()">
+📷<br>Mostrar con una foto
+</button>
+
+<button onclick="seleccionarVideo()">
+🎥<br>Hacer un video
+</button>
+
+<button onclick="hablar()">
+🎙️<br>Hablar con SOSI
+</button>
+
+</div>
+
+</header>
+
+<main>
+
+<h3>O seleccioná una categoría</h3>
+
+<div class="categorias">
+
+<button class="categoria" onclick="categoria('agua')">
+<span class="icono">🚰</span>
+Agua y plomería
+</button>
+
+<button class="categoria" onclick="categoria('gas')">
+<span class="icono">🔥</span>
+Gas y calefacción
+</button>
+
+<button class="categoria" onclick="categoria('electricidad')">
+<span class="icono">🔌</span>
+Electricidad
+</button>
+
+<button class="categoria" onclick="categoria('internet')">
+<span class="icono">📶</span>
+Internet y módem
+</button>
+
+<button class="categoria" onclick="categoria('electrodomesticos')">
+<span class="icono">🧺</span>
+Electrodomésticos
+</button>
+
+<button class="categoria" onclick="categoria('climatizacion')">
+<span class="icono">❄️</span>
+Climatización
+</button>
+
+<button class="categoria" onclick="categoria('television')">
+<span class="icono">📺</span>
+TV y electrónica
+</button>
+
+<button class="categoria" onclick="categoria('otros')">
+<span class="icono">🛠️</span>
+Otros problemas
+</button>
+
+</div>
+
+<div class="sosi">
+
+<div class="robot">🤖</div>
+
+<div>
+<strong>Diagnóstico inteligente</strong>
+<p>
+Soy SOSI, tu asistente virtual.
+Te ayudo a identificar problemas domésticos.
+</p>
+</div>
+
+</div>
+
+<div class="chat" id="chat">
+
+<h3>🤖 Hablá con SOSI</h3>
+
+<textarea
+id="pregunta"
+placeholder="Contame qué problema tenés...">
+</textarea>
+
+<button class="enviar" onclick="responder()">
+Enviar consulta
+</button>
+
+<div class="respuesta" id="respuesta">
+¡Hola! Contame qué está pasando.
+</div>
+
+</div>
+
+<div class="aviso">
+⚠️ <strong>Seguridad primero:</strong>
+si hay olor a gas, salí del lugar sin accionar
+interruptores y llamá al servicio de emergencias
+de gas desde una zona segura.
+No manipules instalaciones eléctricas peligrosas.
+</div>
+
+</main>
+
+<nav>
+
+<button onclick="window.scrollTo(0,0)">
+🏠<br>Inicio
+</button>
+
+<button onclick="informar('El historial estará disponible próximamente.')">
+📋<br>Mis consultas
+</button>
+
+<button onclick="informar('Próximamente podrás contactar profesionales.')">
+👷<br>Pedir técnico
+</button>
+
+<button onclick="informar('La sección de cuenta estará disponible próximamente.')">
+👤<br>Mi cuenta
+</button>
+
+</nav>
+
+<input type="file" id="foto"
+accept="image/*" hidden>
+
+<input type="file" id="video"
+accept="video/*" hidden>
+
 <script>
-function ayuda(tipo) {
-let mensaje = "";
 
-if (tipo === "agua") {
-mensaje = "¿Dónde está la pérdida de agua? ¿En una canilla, cañería o debajo de la pileta?";
+function abrirChat() {
+  document.getElementById("chat").style.display = "block";
+  document.getElementById("chat").scrollIntoView({
+    behavior: "smooth"
+  });
 }
 
-if (tipo === "gas") {
-mensaje = "Si sentís olor a gas, salí del lugar sin accionar interruptores y llamá a emergencias de gas desde una zona segura. No intentes reparar el calefactor. Consultá a un gasista matriculado.";
+function categoria(tipo) {
+  abrirChat();
+  document.getElementById("pregunta").value =
+  "Tengo un problema de " + tipo + ": ";
 }
 
-if (tipo === "internet") {
-mensaje = "¿Qué luces tiene encendidas tu módem?";
+function seleccionarFoto() {
+  document.getElementById("foto").click();
 }
 
-if (tipo === "electricidad") {
-mensaje = "No manipules cables ni conexiones eléctricas. ¿Qué problema estás teniendo?";
+function seleccionarVideo() {
+  document.getElementById("video").click();
 }
 
-document.getElementById("respuesta").innerText = mensaje;
+function informar(mensaje) {
+  alert(mensaje);
 }
+
+function hablar() {
+
+  abrirChat();
+
+  const Reconocimiento =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!Reconocimiento) {
+    alert("Tu navegador no permite dictado por voz.");
+    return;
+  }
+
+  const voz = new Reconocimiento();
+
+  voz.lang = "es-AR";
+
+  voz.onresult = function(evento) {
+    document.getElementById("pregunta").value =
+      evento.results[0][0].transcript;
+  };
+
+  voz.onerror = function() {
+    alert("No se pudo activar el micrófono.");
+  };
+
+  voz.start();
+}
+
+function responder() {
+
+  const pregunta =
+    document.getElementById("pregunta").value.toLowerCase();
+
+  let respuesta =
+    "Contame qué aparato falla y qué sucede exactamente.";
+
+  if (
+    pregunta.includes("gas") ||
+    pregunta.includes("calefactor")
+  ) {
+    respuesta =
+      "Si sentís olor a gas, salí del lugar sin accionar interruptores y llamá a emergencias de gas desde una zona segura. No intentes reparar el equipo. Consultá a un gasista matriculado.";
+  }
+
+  else if (
+    pregunta.includes("agua") ||
+    pregunta.includes("pérdida") ||
+    pregunta.includes("canilla")
+  ) {
+    respuesta =
+      "¿Dónde está la pérdida? ¿En una canilla, una cañería o debajo de la pileta? Si es abundante, cerrá la llave de paso cuando sea seguro hacerlo.";
+  }
+
+  else if (
+    pregunta.includes("internet") ||
+    pregunta.includes("wifi") ||
+    pregunta.includes("módem")
+  ) {
+    respuesta =
+      "¿Qué luces están encendidas en el módem? Revisá la alimentación y las conexiones visibles. Evitá restablecerlo de fábrica sin conocer la configuración.";
+  }
+
+  else if (
+    pregunta.includes("electricidad") ||
+    pregunta.includes("enchufe") ||
+    pregunta.includes("cable")
+  ) {
+    respuesta =
+      "No manipules cables ni conexiones con tensión. Si hay chispas, humo o cables expuestos, alejate y llamá a un electricista habilitado.";
+  }
+
+  document.getElementById("respuesta").innerText =
+    respuesta;
+}
+
 </script>
 
 </body>
