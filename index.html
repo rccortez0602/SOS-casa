@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOS Casa</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #eef6ff;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+}
+h1 { color: #0755a3; }
+button {
+  background: #ff8500;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 15px;
+  margin: 8px;
+  font-size: 17px;
+}
+#respuesta {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<h1>🏠 SOS Casa</h1>
+<h3>Tu técnico inteligente, las 24 horas</h3>
+
+<h2>🤖 ¡Hola! Soy SOSI</h2>
+<p>¿Qué problema tenés en tu casa?</p>
+
+<button onclick="ayuda('agua')">💧 Pérdida de agua</button>
+<button onclick="ayuda('gas')">🔥 Calefactor</button>
+<button onclick="ayuda('internet')">📶 Internet</button>
+<button onclick="ayuda('electricidad')">⚡ Electricidad</button>
+
+<div id="respuesta">
+Elegí un problema para comenzar.
+</div>
+
+<script>
+function ayuda(tipo) {
+let mensaje = "";
+
+if (tipo === "agua") {
+mensaje = "¿Dónde está la pérdida de agua? ¿En una canilla, cañería o debajo de la pileta?";
+}
+
+if (tipo === "gas") {
+mensaje = "Si sentís olor a gas, salí del lugar sin accionar interruptores y llamá a emergencias de gas desde una zona segura. No intentes reparar el calefactor. Consultá a un gasista matriculado.";
+}
+
+if (tipo === "internet") {
+mensaje = "¿Qué luces tiene encendidas tu módem?";
+}
+
+if (tipo === "electricidad") {
+mensaje = "No manipules cables ni conexiones eléctricas. ¿Qué problema estás teniendo?";
+}
+
+document.getElementById("respuesta").innerText = mensaje;
+}
+</script>
+
+</body>
+</html>
