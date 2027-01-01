@@ -387,51 +387,58 @@ function hablar() {
   voz.start();
 }
 
-function responder() {
+async function responder() {
+  const pregunta = document
+    .getElementById("pregunta")
+    .value.trim();
 
-  const pregunta =
-    document.getElementById("pregunta").value.toLowerCase();
+  const salida = document.getElementById("respuesta");
 
-  let respuesta =
-    "Contame qué aparato falla y qué sucede exactamente.";
-
-  if (
-    pregunta.includes("gas") ||
-    pregunta.includes("calefactor")
-  ) {
-    respuesta =
-      "Si sentís olor a gas, salí del lugar sin accionar interruptores y llamá a emergencias de gas desde una zona segura. No intentes reparar el equipo. Consultá a un gasista matriculado.";
+  if (!pregunta) {
+    salida.textContent = "Contame qué problema tenés.";
+    return;
   }
 
-  else if (
-    pregunta.includes("agua") ||
-    pregunta.includes("pérdida") ||
-    pregunta.includes("canilla")
-  ) {
-    respuesta =
-      "¿Dónde está la pérdida? ¿En una canilla, una cañería o debajo de la pileta? Si es abundante, cerrá la llave de paso cuando sea seguro hacerlo.";
-  }
+  salida.textContent = "SOSI está analizando tu consulta...";
 
-  else if (
-    pregunta.includes("internet") ||
-    pregunta.includes("wifi") ||
-    pregunta.includes("módem")
-  ) {
-    respuesta =
-      "¿Qué luces están encendidas en el módem? Revisá la alimentación y las conexiones visibles. Evitá restablecerlo de fábrica sin conocer la configuración.";
-  }
+  try {
+    const conexion = await fetch(
+      "https://sosi-cerebro.richardcortez1969.workers.dev/",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          pregunta: pregunta
+        })
+      }
+    );
 
-  else if (
-    pregunta.includes("electricidad") ||
-    pregunta.includes("enchufe") ||
-    pregunta.includes("cable")
-  ) {
-    respuesta =
-      "No manipules cables ni conexiones con tensión. Si hay chispas, humo o cables expuestos, alejate y llamá a un electricista habilitado.";
-  }
+    if (!conexion.ok) {
+      throw new Error("Error " + conexion.status);
+    }
 
-  document.getElementById("respuesta").innerText =
-    respuesta;
+    const datos = await conexion.json();
+
+    const respuesta =
+      datos.respuesta ||
+      datos.response ||
+      datos.result?.response;
+
+    if (!respuesta) {
+      throw new Error("La IA no devolvió una respuesta");
+    }
+
+    salida.textContent = respuesta;
+
+  } catch (error) {
+    salida.textContent =
+      "No pude conectarme con mi inteligencia artificial. " +
+      "Intentá nuevamente.";
+
+    console.error("Error SOSI:", error);
+  }
 }
 
 </script>
