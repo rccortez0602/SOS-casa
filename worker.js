@@ -155,7 +155,7 @@ inteligente y dispuesto a ayudar.
                 content: pregunta
               }
             ],
-            max_tokens: 450
+            max_tokens: 200
           }
         );
 
